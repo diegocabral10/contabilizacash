@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>ContabilizaCash | Contabilidade para Médicos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Contabilidade especializada para médicos. Diagnóstico contábil e fiscal gratuito para cardiologistas, dermatologistas, oftalmologistas, pediatras e urologistas. Sem tabelão de preços, proposta só depois de entender sua rotina." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f3f4f6;
+      --bg-chip: #e5f0ff;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --accent: #0ea5e9;
+      --danger: #ef4444;
+      --text: #0f172a;
+      --text-soft: #6b7280;
+      --border: #e5e7eb;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.10);
+      --shadow-card: 0 18px 35px rgba(15, 23, 42, 0.06);
+      --grad-hero: radial-gradient(circle at top left, #dbeafe, transparent 60%),
+                   radial-gradient(circle at bottom right, #fee2e2, transparent 55%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* HEADER */
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-wrap {
+      width: 70px;
+      height: 70px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid transparent;
+      color: var(--text-soft);
+      cursor: pointer;
+      white-space: nowrap;
+      background: #f9fafb;
+    }
+
+    nav a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    @media (max-width: 860px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        justify-content: flex-start;
+      }
+    }
+
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 32px;
+      align-items: center;
+      padding: 26px 26px;
+      border-radius: var(--radius-xl);
+      background: #ffffff;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #e0e7ff;
+      background-image: var(--grad-hero);
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin-bottom: 12px;
+    }
+
+    .hero-label span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    h1 span.highlight {
+      color: #1d4ed8;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .hero-pain {
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      margin-bottom: 16px;
+    }
+
+    .hero-pain strong {
+      font-weight: 700;
+    }
+
+    .hero-bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+      font-size: 12px;
+    }
+
+    .chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      border: 1px solid #e0e7ff;
+      color: #3730a3;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .btn-primary {
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary span.icon {
+      font-size: 16px;
+    }
+
+    .btn-ghost {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-size: 12px;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ghost span.badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #15803d;
+      font-size: 11px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .hero-note strong {
+      color: #16a34a;
+    }
+
+    .hero-img-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img-card {
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #e5e7eb;
+    }
+
+    .hero-img {
+      width: 260px;
+      max-width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SECTION TITLES */
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    section p.section-lead {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    /* ESPECIALIDADES */
+
+    .specialties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .specialties-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .specialties-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .specialty-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 170px;
+    }
+
+    .specialty-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #4b5563;
+    }
+
+    .specialty-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .specialty-pain {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .specialty-pain strong {
+      color: #b91c1c;
+    }
+
+    .specialty-cta {
+      margin-top: auto;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #2563eb;
+      cursor: pointer;
+    }
+
+    .specialty-cta span.icon {
+      font-size: 14px;
+    }
+
+    /* COMO FUNCIONA */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 840px) {
+      .steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .step-card {
+      background: #f9fafb;
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #6b7280;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    /* DIAGNÓSTICO */
+
+    .diagnostic {
+      background: #f9fafb;
+      border-radius: var(--radius-xl);
+      padding: 22px 20px 18px;
+      border: 1px solid #e5e7eb;
+      box-shadow: var(--shadow-card);
+    }
+
+    .diagnostic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .diagnostic-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .diagnostic-list {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-left: 18px;
+      margin-top: 8px;
+    }
+
+    .diagnostic-list li {
+      margin-bottom: 4px;
+    }
+
+    .form {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .form-row {
+      margin-bottom: 8px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      margin-bottom: 3px;
+      color: var(--text-soft);
+      display: block;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .form-textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .form-hint {
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .btn-whats {
+      width: 100%;
+      justify-content: center;
+      background: #22c55e;
+      box-shadow: 0 16px 32px rgba(22, 163, 74, 0.35);
+    }
+
+    /* FAQ / FOOTER */
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 880px) {
+      .faq-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .faq-q {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .faq-a {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    footer a {
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+
+      <!-- HEADER -->
+      <header>
+        <div class="brand">
+          <div class="brand-logo-wrap">
+            <!-- Substitua o src abaixo pelo caminho da SUA imagem (logo ContabilizaCash Médico) -->
+            <img src="logo-contabilizacash-medico.png" alt="ContabilizaCash - Contabilidade para Médicos" />
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">ContabilizaCash Médicos</div>
+            <div class="brand-subtitle">Contabilidade digital focada em consultórios e clínicas médicas</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#diagnostico">Diagnóstico gratuito</a>
+          <a href="#faq">Dúvidas</a>
+        </nav>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero" id="topo">
+        <div>
+          <div class="hero-label">
+            <span class="dot"></span>
+            Contabilidade para médicos sem tabelão de preços
+          </div>
+          <h1>
+            📚 Ainda perdido entre <span class="highlight">CPC, IFRS e NBC</span>,  
+            guias fiscais e obrigações do consultório?
+          </h1>
+          <p class="hero-subtitle">
+            Chega de PDFs, pareceres e anotações soltas.  
+            A <strong>ContabilizaCash</strong> cuida da parte contábil e fiscal do seu consultório
+            enquanto você foca em atender seus pacientes.
+          </p>
+
+          <div class="hero-pain">
+            <strong>Sem tabela mágica de honorários.</strong>  
+            Primeiro entendemos o seu momento, especialidade, volume de pacientes e tipo de clínica.  
+            Só depois do diagnóstico você recebe uma proposta contábil sob medida.
+          </div>
+
+          <div class="hero-bullets">
+            <div class="chip">Diagnóstico contábil e fiscal gratuito</div>
+            <div class="chip">Atendimento 100% online e humanizado</div>
+            <div class="chip">Foco em consultórios, clínicas e PJ médica</div>
+          </div>
+
+          <div class="cta-row">
+            <!-- LINK PARA WHATSAPP -->
+            <a href="https://wa.me/5599999999999?text=Quero%20diagn%C3%B3stico%20cont%C3%A1bil%20gratuito%20para%20m%C3%A9dicos" target="_blank" class="btn-primary">
+              <span class="icon">💬</span>
+              Falar agora no WhatsApp
+            </a>
+            <!-- LINK PARA SUA LANDING / MAIS DETALHES -->
+            <a href="https://diegocabral10.github.io/consultorcontabil/" target="_blank" class="btn-ghost">
+              Ver detalhes do método
+              <span class="badge">Sem compromisso</span>
+            </a>
+          </div>
+          <p class="hero-note">
+            <strong>Sem pegadinha:</strong> o diagnóstico é gratuito, e você só avança se fizer sentido para sua rotina.
+          </p>
+        </div>
+
+        <div class="hero-img-wrap">
+          <div class="hero-img-card">
+            <div class="hero-img">
+              <!-- Você pode usar a MESMA imagem do logo em tamanho maior aqui também -->
+              <img src="logo-contabilizacash-medico.png" alt="Consultor Contábil da Saúde - ContabilizaCash" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ESPECIALIDADES -->
+      <section id="especialidades">
+        <h2>Especializado em médicos e suas principais especialidades</h2>
+        <p class="section-lead">
+          Cada área tem um jeito diferente de faturar, receber, gastar e ser fiscalizada.
+          Por isso tratamos <strong>cada especialidade como um produto</strong>, com olhar contábil próprio.
+        </p>
+
+        <div class="specialties-grid">
+          <div class="specialty-card">
+            <div class="specialty-tag">Especialidade</div>
+            <div class="specialty-name">Cardiologista</div>
+            <p class="specialty-pain">
+              Plantões, consultas particulares, convênios e exames em diferentes clínicas.
+              <strong>Como organizar tudo para não pagar imposto a mais</strong> e manter o fluxo de caixa saudável?
+            </p>
+            <a href="#diagnostico" class="specialty-cta">
+              <span class="icon">➡️</span>
+              Quero acertar minha contabilidade de cardiologista
+            </a>
+          </div>
+
+          <div class="specialty-card">
+            <div class="specialty-tag">Especialidade</div>
+            <div class="specialty-name">Dermatologista</div>
+            <p class="specialty-pain">
+              Procedimentos eletivos, venda de produtos, uso de insumos e compartilhamento de sala.
+              <strong>Como separar o que é pessoal, profissional e da clínica?</strong>
+            </p>
+            <a href="#diagnostico" class="specialty-cta">
+              <span class="icon">➡️</span>
+              Quero organizar impostos e notas da dermato
+            </a>
+          </div>
+
+          <div class="specialty-card">
+            <div class="specialty-tag">Especialidade</div>
+            <div class="specialty-name">Oftalmologista</div>
+            <p class="specialty-pain">
+              Equipamentos caros, parcerias com clínicas e centros cirúrgicos, múltiplas fontes de receita.
+              <strong>Seu contador entende esse volume de variáveis?</strong>
+            </p>
+            <a href="#diagnostico" class="specialty-cta">
+              <span class="icon">➡️</span>
+              Quero diagnóstico contábil para oftalmo
+            </a>
+          </div>
+
+          <div class="specialty-card">
+            <div class="specialty-tag">Especialidade</div>
+            <div class="specialty-name">Pediatra</div>
+            <p class="specialty-pain">
+              Consultas recorrentes, convênios, atendimento em hospitais e consultório próprio.
+              <strong>Está claro o que entra, o que sai e quanto sobra de verdade?</strong>
+            </p>
+            <a href="#diagnostico" class="specialty-cta">
+              <span class="icon">➡️</span>
+              Quero enxergar melhor os números da pediatria
+            </a>
+          </div>
+
+          <div class="specialty-card">
+            <div class="specialty-tag">Especialidade</div>
+            <div class="specialty-name">Urologista</div>
+            <p class="specialty-pain">
+              Cirurgias, procedimentos, exames e consultório.
+              <strong>Qual o melhor enquadramento tributário</strong> para o seu volume e tipo de atendimento?
+            </p>
+            <a href="#diagnostico" class="specialty-cta">
+              <span class="icon">➡️</span>
+              Quero revisar meu regime tributário
+            </a>
+          </div>
+
+          <div class="specialty-card">
+            <div class="specialty-tag">Outros médicos</div>
+            <div class="specialty-name">Outras especialidades</div>
+            <p class="specialty-pain">
+              Anestesia, ortopedia, ginecologia, psiquiatria, medicina da família e mais.
+              <strong>Montamos o diagnóstico sob medida</strong> para o seu tipo de atuação.
+            </p>
+            <a href="#diagnostico" class="specialty-cta">
+              <span class="icon">➡️</span>
+              Sou médico de outra área, quero diagnóstico
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section id="como-funciona">
+        <h2>Como funciona na prática</h2>
+        <p class="section-lead">
+          Três passos simples para sair do caos de recibos e planilhas soltas
+          para uma contabilidade pensada para o seu consultório.
+        </p>
+
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-label">Passo 1</div>
+            <div class="step-title">Diagnóstico contábil gratuito</div>
+            <p class="step-text">
+              Você responde algumas perguntas rápidas sobre sua atuação (especialidade, fontes de receita,
+              tipo de clínica) e conversa com a nossa equipe pelo WhatsApp.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-label">Passo 2</div>
+            <div class="step-title">Raio-X fiscal e tributário</div>
+            <p class="step-text">
+              Analisamos enquadramento, regime de tributação, obrigações acessórias, riscos e oportunidades.
+              Você recebe um resumo claro do diagnóstico.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-label">Passo 3</div>
+            <div class="step-title">Proposta sob medida (se fizer sentido)</div>
+            <p class="step-text">
+              Só depois do diagnóstico montamos uma proposta de contabilidade recorrente.
+              Sem tabela genérica, sem empurrar serviço que você não precisa.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAGNÓSTICO -->
+      <section id="diagnostico">
+        <div class="diagnostic">
+          <div class="diagnostic-grid">
+            <div>
+              <h2>Peça seu diagnóstico contábil gratuito para médicos</h2>
+              <p class="section-lead">
+                Em poucos minutos você agenda uma conversa com a equipe ContabilizaCash
+                e recebe um olhar especialista sobre a contabilidade do seu consultório.
+              </p>
+              <ul class="diagnostic-list">
+                <li>✔ Entendimento rápido da sua realidade (especialidade, PJ, clínica, volumes).</li>
+                <li>✔ Visão inicial de risco fiscal e oportunidades de economia.</li>
+                <li>✔ Orientações práticas para organizar a casa – mesmo que você não feche com a gente.</li>
+              </ul>
+              <p class="section-lead" style="margin-top: 10px;">
+                Prefere ir direto ao ponto?
+                <strong>Chame no WhatsApp agora:</strong>
+                <br />
+                <a href="https://wa.me/5599999999999?text=Quero%20diagn%C3%B3stico%20cont%C3%A1bil%20gratuito%20para%20m%C3%A9dicos" target="_blank">
+                  👉 https://wa.me/5599999999999
+                </a>
+              </p>
+            </div>
+
+            <div>
+              <form class="form">
+                <div class="form-row">
+                  <label class="form-label" for="nome">Nome completo</label>
+                  <input class="form-input" id="nome" type="text" placeholder="Dr(a). Seu Nome" />
+                </div>
+
+                <div class="form-row">
+                  <label class="form-label" for="especialidade">Especialidade médica</label>
+                  <select class="form-select" id="especialidade">
+                    <option>Selecione</option>
+                    <option>Cardiologista</option>
+                    <option>Dermatologista</option>
+                    <option>Oftalmologista</option>
+                    <option>Pediatra</option>
+                    <option>Urologista</option>
+                    <option>Outra especialidade</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label class="form-label" for="whats">WhatsApp</label>
+                  <input class="form-input" id="whats" type="text" placeholder="(DDD) 9 9999-9999" />
+                </div>
+
+                <div class="form-row">
+                  <label class="form-label" for="faturamento">
+                    Faturamento mensal aproximado da PJ médica
+                  </label>
+                  <select class="form-select" id="faturamento">
+                    <option>Selecione</option>
+                    <option>Até R$ 20 mil</option>
+                    <option>R$ 20 mil a R$ 50 mil</option>
+                    <option>R$ 50 mil a R$ 100 mil</option>
+                    <option>Acima de R$ 100 mil</option>
+                    <option>Prefiro não informar agora</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label class="form-label" for="dor">
+                    Qual sua maior dor contábil/fiscal hoje?
+                  </label>
+                  <textarea class="form-textarea" id="dor" placeholder="Ex: não sei se estou pagando imposto a mais, atraso de obrigações, falta de visão do lucro real do consultório..."></textarea>
+                  <p class="form-hint">
+                    Este formulário é apenas para organizar nosso contato.
+                    O agendamento e a confirmação são feitos pelo WhatsApp.
+                  </p>
+                </div>
+
+                <!-- Botão WhatsApp principal do funil -->
+                <a href="https://wa.me/5599999999999?text=Quero%20diagn%C3%B3stico%20cont%C3%A1bil%20gratuito%20para%20m%C3%A9dicos" target="_blank" class="btn-primary btn-whats">
+                  <span class="icon">💬</span>
+                  Enviar meus dados e falar no WhatsApp
+                </a>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="faq-grid">
+          <div>
+            <h2>Dúvidas frequentes</h2>
+
+            <div class="faq-item">
+              <div class="faq-q">O diagnóstico é realmente gratuito?</div>
+              <div class="faq-a">
+                Sim. O objetivo é entender sua situação, apontar riscos e oportunidades e ver se faz sentido
+                seguirmos juntos. Você só contrata a contabilidade se fizer sentido para você.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q">Vocês atendem apenas médicos?</div>
+              <div class="faq-a">
+                Nosso foco aqui é o médico PJ e clínicas médicas.  
+                Temos soluções para outras áreas da saúde, mas esta página é 100% dedicada a médicos.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q">Tem tabela de preços?</div>
+              <div class="faq-a">
+                Não trabalhamos com tabela fechada.  
+                Cada especialidade e consultório tem complexidade diferente.
+                A proposta vem <strong>depois</strong> do diagnóstico, com base na sua realidade.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2>Próximo passo</h2>
+            <p class="section-lead">
+              Se você leu até aqui, provavelmente já sente que sua contabilidade
+              poderia estar mais organizada e alinhada à sua rotina de consultório.
+            </p>
+            <p class="section-lead">
+              Clique no botão abaixo e peça seu diagnóstico gratuito:
+            </p>
+            <a href="https://wa.me/5599999999999?text=Quero%20diagn%C3%B3stico%20cont%C3%A1bil%20gratuito%20para%20m%C3%A9dicos" target="_blank" class="btn-primary btn-whats">
+              <span class="icon">💬</span>
+              Falar com a ContabilizaCash no WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        ContabilizaCash · Contabilidade digital especializada em médicos.  
+        Esta landing page também pode ser usada como base para o seu site WordPress.  
+        Saiba mais sobre o método em <a href="https://diegocabral10.github.io/consultorcontabil/" target="_blank">diegocabral10.github.io/consultorcontabil/</a>.
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
